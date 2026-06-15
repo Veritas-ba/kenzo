@@ -3,8 +3,8 @@ routes/auth_routes.py — Sign Up & Sign In
 """
 import re
 from flask import Blueprint, request, jsonify
-from database import get_db
-from auth import hash_password, check_password, make_token
+from backend.database import get_db
+from backend.auth import hash_password, check_password, make_token
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/api/auth")
 

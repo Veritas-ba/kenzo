@@ -4,8 +4,8 @@ routes/profile_routes.py — Fetch & Update Profile, Upload Avatar
 import os, uuid
 from flask import Blueprint, request, jsonify, current_app
 from PIL import Image
-from database import get_db
-from auth import login_required
+from backend.database import get_db
+from backend.auth import login_required
 
 profile_bp = Blueprint("profile", __name__, url_prefix="/api/profile")
 

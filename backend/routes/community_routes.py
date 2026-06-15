@@ -2,8 +2,8 @@
 routes/community_routes.py — List & Join/Leave Communities
 """
 from flask import Blueprint, request, jsonify
-from database import get_db
-from auth import login_required
+from backend.database import get_db
+from backend.auth import login_required
 
 community_bp = Blueprint("community", __name__, url_prefix="/api/communities")
 

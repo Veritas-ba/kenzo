@@ -2,8 +2,8 @@
 routes/project_routes.py — CRUD Projects
 """
 from flask import Blueprint, request, jsonify
-from database import get_db
-from auth import login_required
+from backend.database import get_db
+from backend.auth import login_required
 
 project_bp = Blueprint("project", __name__, url_prefix="/api/projects")
 
