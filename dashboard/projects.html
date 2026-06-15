@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>chaerulea — Projects</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/projects.css" />
+  <style>
+    .btn-new-project {
+      position: relative; z-index: 1;
+      margin-bottom: 24px;
+      background: var(--coral); color: #fff;
+      border: none; border-radius: 50px;
+      padding: 10px 28px;
+      font-family: var(--font-ui); font-size: .85rem; font-weight: 700;
+      cursor: pointer; letter-spacing: 1px;
+      transition: background .2s, transform .2s;
+    }
+    .btn-new-project:hover { background: #d44f38; transform: translateY(-2px); }
+
+    /* Card actions */
+    .project-actions {
+      display: flex; gap: 8px; padding: 0 18px 16px;
+    }
+    .btn-del {
+      font-size: .75rem; font-weight: 700; padding: 6px 16px;
+      border-radius: 50px; border: none; cursor: pointer;
+      background: #fee; color: var(--coral);
+      transition: background .2s;
+    }
+    .btn-del:hover { background: var(--coral); color: #fff; }
+
+    /* Modal */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.45); z-index: 100;
+      align-items: center; justify-content: center;
+    }
+    .modal-box {
+      background: #fff; border-radius: 24px;
+      padding: 36px; width: 100%; max-width: 420px;
+      margin: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    }
+    .modal-title {
+      font-size: 1.1rem; font-weight: 800;
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .modal-input {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid #eee; border-radius: 12px;
+      font-family: var(--font-ui); font-size: .9rem;
+      outline: none; margin-bottom: 14px;
+    }
+    .modal-input:focus { border-color: var(--teal); }
+    .modal-label {
+      font-size: .8rem; font-weight: 700; color: #888;
+      text-transform: uppercase; letter-spacing: 1px;
+      display: block; margin-bottom: 6px; padding-left: 4px;
+    }
+    .modal-btn-row { display: flex; gap: 12px; margin-top: 8px; }
+    .modal-btn-cancel {
+      flex: 1; padding: 12px; border-radius: 50px;
+      border: 2px solid #eee; background: transparent;
+      font-family: var(--font-ui); font-weight: 700; cursor: pointer;
+    }
+    .modal-btn-save {
+      flex: 2; padding: 12px; border-radius: 50px;
+      border: none; background: var(--coral); color: #fff;
+      font-family: var(--font-ui); font-weight: 700;
+      cursor: pointer; letter-spacing: 1px;
+    }
+    .emoji-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .emoji-btn {
+      font-size: 1.4rem; padding: 4px 8px;
+      border-radius: 8px; border: 2px solid transparent;
+      cursor: pointer; background: #f5f5f5;
+      transition: border-color .2s, background .2s;
+    }
+    .emoji-btn.selected { border-color: var(--coral); background: #fff5f3; }
+  </style>
+</head>
+<body>
+
+<section class="page active" id="dashboard">
+  <nav class="navbar">
+    <div>
+      <span class="nav-brand">chaerulea</span>
+      <span class="nav-brand-sub">Proyek Gabut</span>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link" href="home.html">Home</a>
+      <a class="nav-link active" href="projects.html">Projects</a>
+      <a class="nav-link" href="communities.html">Communities</a>
+      <button class="nav-link" style="color:#E8614A;" onclick="handleLogout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dash-content">
+    <div class="ball dash-b1"></div>
+    <div class="ball dash-b2"></div>
+    <div class="ball dash-b3"></div>
+
+    <div class="dash-panel active" id="panel-projects">
+      <div style="position:relative;z-index:1; display:flex; align-items:center; gap:16px; margin-bottom:24px;">
+        <div class="section-title" style="margin:0;">My Projects</div>
+        <button class="btn-new-project" onclick="openModal()">+ Project Baru</button>
+      </div>
+      <div class="projects-grid" id="projects-grid">
+        <div style="color:#aaa; grid-column:1/-1; padding:20px 0;">Memuat...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal Tambah Project -->
+<div class="modal-overlay" id="proj-modal">
+  <div class="modal-box">
+    <div class="modal-title">Project Baru</div>
+    <div id="proj-msg" style="display:none; font-size:.82rem; color:#E8614A; margin-bottom:10px;"></div>
+
+    <label class="modal-label">Judul</label>
+    <input id="proj-title" class="modal-input" type="text" placeholder="Nama project..." />
+
+    <label class="modal-label">Deskripsi</label>
+    <input id="proj-desc" class="modal-input" type="text" placeholder="Deskripsi singkat..." />
+
+    <label class="modal-label">Emoji</label>
+    <div class="emoji-row" id="emoji-row">
+      🎨 🖥️ 📱 ✏️ 🗓️ 📊 🚀 💡 🎯 🔥
+    </div>
+
+    <label class="modal-label">Warna</label>
+    <div style="display:flex;gap:10px;margin-bottom:14px;">
+      <button class="emoji-btn selected" id="color-c" onclick="selectColor('c',this)">🟠 Coral</button>
+      <button class="emoji-btn" id="color-t" onclick="selectColor('t',this)">🟢 Teal</button>
+    </div>
+
+    <div class="modal-btn-row">
+      <button class="modal-btn-cancel" onclick="closeModal()">Batal</button>
+      <button class="modal-btn-save" id="btn-create" onclick="handleCreate()">Buat Project</button>
+    </div>
+  </div>
+</div>
+
+<script src="../api.js"></script>
+<script src="../script.js"></script>
+<script>
+requireAuth();
+
+let selectedEmoji = "🎨";
+let selectedColor = "c";
+
+/* ── Init ── */
+window.addEventListener("DOMContentLoaded", () => {
+  loadProjects();
+  buildEmojiRow();
+});
+
+function buildEmojiRow() {
+  const emojis = ["🎨","🖥️","📱","✏️","🗓️","📊","🚀","💡","🎯","🔥"];
+  document.getElementById("emoji-row").innerHTML = emojis.map(e =>
+    `<button class="emoji-btn${e==="🎨"?" selected":""}" onclick="selectEmoji('${e}',this)">${e}</button>`
+  ).join("");
+}
+
+function selectEmoji(e, btn) {
+  selectedEmoji = e;
+  document.querySelectorAll(".emoji-btn").forEach(b => {
+    if (b.id?.startsWith("color")) return;
+    b.classList.remove("selected");
+  });
+  btn.classList.add("selected");
+}
+
+function selectColor(c, btn) {
+  selectedColor = c;
+  ["color-c","color-t"].forEach(id => document.getElementById(id)?.classList.remove("selected"));
+  btn.classList.add("selected");
+}
+
+/* ── Load ── */
+async function loadProjects() {
+  const grid = document.getElementById("projects-grid");
+  const { ok, data } = await apiGetProjects();
+
+  if (!ok) {
+    grid.innerHTML = `<div style="color:#aaa;grid-column:1/-1;">Gagal memuat projects.</div>`;
+    return;
+  }
+  if (!data.projects.length) {
+    grid.innerHTML = `<div style="color:#aaa;grid-column:1/-1;padding:20px 0;">Belum ada project. Klik "+ Project Baru" untuk memulai.</div>`;
+    return;
+  }
+  grid.innerHTML = data.projects.map(p => `
+    <div class="project-card">
+      <div class="project-thumb ${p.color}">${p.emoji}</div>
+      <div class="project-info">
+        <h3>${p.title}</h3>
+        <p>${p.description || "Tidak ada deskripsi."}</p>
+      </div>
+      <div class="project-actions">
+        <button class="btn-del" onclick="handleDelete(${p.id})">🗑 Hapus</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* ── Modal ── */
+function openModal() {
+  document.getElementById("proj-modal").style.display = "flex";
+  document.getElementById("proj-msg").style.display = "none";
+  document.getElementById("proj-title").value = "";
+  document.getElementById("proj-desc").value  = "";
+}
+function closeModal() {
+  document.getElementById("proj-modal").style.display = "none";
+}
+
+/* ── Create ── */
+async function handleCreate() {
+  const title = document.getElementById("proj-title").value.trim();
+  const desc  = document.getElementById("proj-desc").value.trim();
+  const btn   = document.getElementById("btn-create");
+  const msgEl = document.getElementById("proj-msg");
+  msgEl.style.display = "none";
+
+  if (!title) { msgEl.textContent = "Judul wajib diisi."; msgEl.style.display = "block"; return; }
+
+  btn.textContent = "membuat..."; btn.disabled = true;
+  const { ok, data } = await apiCreateProject({ title, description: desc, emoji: selectedEmoji, color: selectedColor });
+  btn.textContent = "Buat Project"; btn.disabled = false;
+
+  if (ok) { closeModal(); loadProjects(); }
+  else { msgEl.textContent = data.message || "Gagal."; msgEl.style.display = "block"; }
+}
+
+/* ── Delete ── */
+async function handleDelete(id) {
+  if (!confirm("Hapus project ini?")) return;
+  const { ok, data } = await apiDeleteProject(id);
+  if (ok) loadProjects();
+  else alert(data.message || "Gagal menghapus.");
+}
+
+function handleLogout() {
+  if (confirm("Yakin ingin logout?")) { clearSession(); window.location.href = "../signin.html"; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+__pycache__
+backend/__pycache__
+frontend/__pycache__
+routes/__pycache__
+.vscode
+backend/.vscode

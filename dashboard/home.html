@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>chaerulea — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/home.css" />
+</head>
+<body>
+
+<section class="page active" id="dashboard">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div>
+      <span class="nav-brand">chaerulea</span>
+      <span class="nav-brand-sub">Proyek Gabut</span>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link active" href="home.html">Home</a>
+      <a class="nav-link" href="projects.html">Projects</a>
+      <a class="nav-link" href="communities.html">Communities</a>
+      <button class="nav-link" style="color:#E8614A;" onclick="handleLogout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dash-content">
+    <div class="ball dash-b1"></div>
+    <div class="ball dash-b2"></div>
+    <div class="ball dash-b3"></div>
+
+    <div class="dash-panel active" id="panel-home">
+      <div class="home-grid">
+
+        <!-- ── PROFILE CARD ── -->
+        <div class="profile-card">
+          <!-- Avatar dengan tombol upload -->
+          <div class="avatar-wrap">
+            <div class="avatar" id="avatar-display">MN</div>
+            <label class="avatar-upload-btn" title="Ganti foto">
+              ✏️
+              <input type="file" id="avatar-file" accept="image/*" style="display:none" onchange="handleAvatarUpload(this)" />
+            </label>
+          </div>
+
+          <div class="profile-top" style="margin-top:10px;">
+            <div>
+              <div class="profile-name" id="disp-name">—</div>
+              <div class="profile-handle" id="disp-username">@—</div>
+            </div>
+          </div>
+
+          <div class="profile-bio" id="disp-bio">—</div>
+
+          <!-- Social Icons -->
+          <div class="profile-socials">
+            <a class="social-icon" id="link-ig"  href="#" title="Instagram" target="_blank">
+              <img src="../assets/instagram.png" alt="IG" onerror="this.parentElement.textContent='IG'" style="width:18px;height:18px;object-fit:contain;" />
+            </a>
+            <a class="social-icon" id="link-li"  href="#" title="LinkedIn"  target="_blank">
+              <img src="../assets/linkedin.png"  alt="in" onerror="this.parentElement.textContent='in'" style="width:18px;height:18px;object-fit:contain;" />
+            </a>
+            <a class="social-icon" id="link-gh"  href="#" title="GitHub"    target="_blank">
+              <img src="../assets/github.png"    alt="GH" onerror="this.parentElement.textContent='GH'" style="width:18px;height:18px;object-fit:contain;" />
+            </a>
+          </div>
+
+          <!-- Tombol Edit Profil -->
+          <button class="btn-edit-profile" onclick="toggleEditModal(true)">Edit Profil</button>
+
+          <!-- Stats -->
+          <div class="profile-stats">
+            <div class="stat"><strong id="stat-proj">0</strong>Projects</div>
+            <div class="stat"><strong id="stat-comm">0</strong>Communities</div>
+          </div>
+        </div>
+
+        <!-- ── PROJECT PREVIEW ── -->
+        <div class="project-preview-card">
+          <div class="section-title">My Project</div>
+          <div class="mini-projects" id="mini-projects-list">
+            <!-- diisi JS -->
+            <div class="mini-card" style="opacity:.4;">loading...</div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /dash-panel -->
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════
+     MODAL EDIT PROFIL
+══════════════════════════════════ -->
+<div id="edit-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:100; align-items:center; justify-content:center;">
+  <div style="background:#fff; border-radius:24px; padding:36px; width:100%; max-width:440px; margin:20px; box-shadow:0 20px 60px rgba(0,0,0,.2);">
+    <h2 style="font-size:1.1rem; font-weight:800; letter-spacing:2px; margin-bottom:24px; text-transform:uppercase;">Edit Profil</h2>
+
+    <div id="edit-msg" style="display:none; font-size:.82rem; margin-bottom:12px; color:#E8614A;"></div>
+
+    <div class="input-group" style="margin-bottom:14px;">
+      <label style="font-size:.8rem; font-weight:700; padding-left:4px; color:#888; text-transform:uppercase; letter-spacing:1px;">Nama Tampilan</label>
+      <input id="edit-name" type="text" placeholder="Nama tampilan" style="width:100%;padding:12px 16px;border:1.5px solid #eee;border-radius:12px;font-family:var(--font-ui);font-size:.9rem;outline:none;" />
+    </div>
+    <div class="input-group" style="margin-bottom:14px;">
+      <label style="font-size:.8rem; font-weight:700; padding-left:4px; color:#888; text-transform:uppercase; letter-spacing:1px;">Bio <span style="font-weight:400;">(maks. 300 karakter)</span></label>
+      <textarea id="edit-bio" rows="3" placeholder="Ceritakan tentang dirimu..." style="width:100%;padding:12px 16px;border:1.5px solid #eee;border-radius:12px;font-family:var(--font-ui);font-size:.9rem;outline:none;resize:vertical;"></textarea>
+    </div>
+    <div class="input-group" style="margin-bottom:14px;">
+      <label style="font-size:.8rem; font-weight:700; padding-left:4px; color:#888; text-transform:uppercase; letter-spacing:1px;">Instagram URL</label>
+      <input id="edit-ig" type="url" placeholder="https://instagram.com/username" style="width:100%;padding:12px 16px;border:1.5px solid #eee;border-radius:12px;font-family:var(--font-ui);font-size:.9rem;outline:none;" />
+    </div>
+    <div class="input-group" style="margin-bottom:14px;">
+      <label style="font-size:.8rem; font-weight:700; padding-left:4px; color:#888; text-transform:uppercase; letter-spacing:1px;">LinkedIn URL</label>
+      <input id="edit-li" type="url" placeholder="https://linkedin.com/in/username" style="width:100%;padding:12px 16px;border:1.5px solid #eee;border-radius:12px;font-family:var(--font-ui);font-size:.9rem;outline:none;" />
+    </div>
+    <div class="input-group" style="margin-bottom:24px;">
+      <label style="font-size:.8rem; font-weight:700; padding-left:4px; color:#888; text-transform:uppercase; letter-spacing:1px;">GitHub URL</label>
+      <input id="edit-gh" type="url" placeholder="https://github.com/username" style="width:100%;padding:12px 16px;border:1.5px solid #eee;border-radius:12px;font-family:var(--font-ui);font-size:.9rem;outline:none;" />
+    </div>
+
+    <div style="display:flex; gap:12px;">
+      <button onclick="toggleEditModal(false)" style="flex:1;padding:12px;border-radius:50px;border:2px solid #eee;background:transparent;font-family:var(--font-ui);font-weight:700;cursor:pointer;">Batal</button>
+      <button id="btn-save" onclick="handleSaveProfile()" style="flex:2;padding:12px;border-radius:50px;border:none;background:var(--coral);color:#fff;font-family:var(--font-ui);font-weight:700;cursor:pointer;letter-spacing:1px;">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<script src="../api.js"></script>
+<script src="../script.js"></script>
+<script>
+requireAuth();
+
+const BACKEND = "http://localhost:5000";
+
+/* ── Load data saat halaman dibuka ── */
+window.addEventListener("DOMContentLoaded", async () => {
+  await loadProfile();
+  await loadMiniProjects();
+});
+
+/* ── Load Profile ── */
+async function loadProfile() {
+  const { ok, data } = await apiGetProfile();
+  if (!ok) {
+    if (data.message?.includes("Token")) {
+      clearSession();
+      window.location.href = "../signin.html";
+    }
+    return;
+  }
+  const p = data;
+
+  // Nama & handle
+  document.getElementById("disp-name").textContent     = p.display_name || p.username;
+  document.getElementById("disp-username").textContent  = "@" + p.username;
+  document.getElementById("disp-bio").textContent       = p.bio || "Belum ada bio.";
+
+  // Stats
+  document.getElementById("stat-proj").textContent = p.project_count;
+  document.getElementById("stat-comm").textContent = p.community_count;
+
+  // Avatar
+  const avatarEl = document.getElementById("avatar-display");
+  if (p.avatar_url) {
+    avatarEl.innerHTML = `<img src="${BACKEND}${p.avatar_url}" alt="avatar"
+      style="width:100%;height:100%;object-fit:cover;border-radius:50%;"
+      onerror="this.parentElement.textContent='${p.username.slice(0,2).toUpperCase()}'" />`;
+  } else {
+    avatarEl.textContent = p.username.slice(0, 2).toUpperCase();
+  }
+
+  // Social links
+  if (p.instagram_url) document.getElementById("link-ig").href = p.instagram_url;
+  if (p.linkedin_url)  document.getElementById("link-li").href = p.linkedin_url;
+  if (p.github_url)    document.getElementById("link-gh").href = p.github_url;
+
+  // Simpan ke form edit
+  document.getElementById("edit-name").value = p.display_name || "";
+  document.getElementById("edit-bio").value  = p.bio || "";
+  document.getElementById("edit-ig").value   = p.instagram_url || "";
+  document.getElementById("edit-li").value   = p.linkedin_url || "";
+  document.getElementById("edit-gh").value   = p.github_url || "";
+}
+
+/* ── Load Mini Projects ── */
+async function loadMiniProjects() {
+  const { ok, data } = await apiGetProjects();
+  const container = document.getElementById("mini-projects-list");
+  if (!ok || !data.projects.length) {
+    container.innerHTML = `<div style="color:#aaa;font-size:.85rem;padding:20px 0;">Belum ada project. <a href="projects.html" style="color:var(--coral);">Buat project</a></div>`;
+    return;
+  }
+  container.innerHTML = data.projects.slice(0, 4).map(p => `
+    <div class="mini-card ${p.color === 't' ? 'teal' : ''}" onclick="location.href='projects.html'">
+      <span style="position:relative;z-index:1;">${p.emoji} ${p.title}</span>
+    </div>
+  `).join("");
+}
+
+/* ── Edit Modal ── */
+function toggleEditModal(show) {
+  document.getElementById("edit-modal").style.display = show ? "flex" : "none";
+  document.getElementById("edit-msg").style.display = "none";
+}
+
+/* ── Save Profile ── */
+async function handleSaveProfile() {
+  const btn = document.getElementById("btn-save");
+  btn.textContent  = "menyimpan...";
+  btn.disabled     = true;
+
+  const { ok, data } = await apiUpdateProfile({
+    display_name  : document.getElementById("edit-name").value.trim(),
+    bio           : document.getElementById("edit-bio").value.trim(),
+    instagram_url : document.getElementById("edit-ig").value.trim(),
+    linkedin_url  : document.getElementById("edit-li").value.trim(),
+    github_url    : document.getElementById("edit-gh").value.trim(),
+  });
+
+  btn.textContent = "Simpan";
+  btn.disabled    = false;
+
+  if (ok) {
+    toggleEditModal(false);
+    await loadProfile();
+  } else {
+    const msgEl = document.getElementById("edit-msg");
+    msgEl.textContent    = data.message || "Gagal menyimpan.";
+    msgEl.style.display  = "block";
+  }
+}
+
+/* ── Upload Avatar ── */
+async function handleAvatarUpload(input) {
+  if (!input.files[0]) return;
+  const file = input.files[0];
+  const avatarEl = document.getElementById("avatar-display");
+  avatarEl.textContent = "⏳";
+
+  const { ok, data } = await apiUploadAvatar(file);
+  if (ok) {
+    const ts = Date.now();
+    avatarEl.innerHTML = `<img src="${BACKEND}${data.avatar_url}?t=${ts}" alt="avatar"
+      style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`;
+  } else {
+    avatarEl.textContent = "⚠️";
+    alert(data.message || "Upload gagal.");
+  }
+}
+
+/* ── Logout ── */
+function handleLogout() {
+  if (confirm("Yakin ingin logout?")) {
+    clearSession();
+    window.location.href = "../signin.html";
+  }
+}
+</script>
+</body>
+</html>

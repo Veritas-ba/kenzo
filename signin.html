@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>chaerulea — Sign In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+
+<section class="page active" id="login">
+
+  <div class="auth-topleft-logo">
+    <span class="auth-brand">chaerulea</span>
+    <span class="auth-brand-sub">Proyek Gabut</span>
+  </div>
+
+  <div class="ball b1"></div>
+  <div class="ball b2"></div>
+  <div class="ball b3"></div>
+  <div class="ball b4"></div>
+
+  <div class="auth-main">
+    <div class="auth-card">
+      <div class="auth-title">SIGN IN</div>
+
+      <!-- Pesan error -->
+      <div id="signin-msg" style="display:none; font-size:.85rem; text-align:center; border-radius:8px; padding:8px 12px; background:rgba(232,97,74,.1);"></div>
+
+      <div class="input-group">
+        <label for="si-username">username</label>
+        <input id="si-username" class="auth-input" type="text" placeholder="masukkan username" autocomplete="username" />
+      </div>
+      <div class="input-group">
+        <label for="si-password">password</label>
+        <input id="si-password" class="auth-input" type="password" placeholder="masukkan password" autocomplete="current-password" />
+      </div>
+
+      <button id="btn-signin" class="btn-auth btn-ripple" onclick="handleSignin()">masuk</button>
+    </div>
+    <a class="auth-link" href="signup.html">SIGN UP</a>
+  </div>
+
+</section>
+
+<script src="api.js"></script>
+<script src="script.js"></script>
+<script>
+/* Redirect jika sudah login */
+if (localStorage.getItem("token")) {
+  window.location.href = "dashboard/home.html";
+}
+
+async function handleSignin() {
+  const username = document.getElementById("si-username").value.trim();
+  const password = document.getElementById("si-password").value.trim();
+  const btn      = document.getElementById("btn-signin");
+  const msgEl    = document.getElementById("signin-msg");
+
+  msgEl.style.display = "none";
+
+  if (!username || !password) {
+    showMsg("signin-msg", "Username dan password wajib diisi.");
+    return;
+  }
+
+  btn.textContent = "memuat...";
+  btn.style.opacity = ".7";
+  btn.disabled = true;
+
+  const { ok, data } = await apiSignin({ username, password });
+
+  btn.textContent = "masuk";
+  btn.style.opacity = "1";
+  btn.disabled = false;
+
+  if (ok) {
+    saveSession(data.token, data.username);
+    window.location.href = "dashboard/home.html";
+  } else {
+    showMsg("signin-msg", data.message || "Terjadi kesalahan.");
+  }
+}
+
+/* Enter key submit */
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter") handleSignin();
+});
+</script>
+</body>
+</html>

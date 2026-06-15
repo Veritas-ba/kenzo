@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>chaerulea — Sign Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+
+<section class="page active" id="signup">
+
+  <div class="auth-topleft-logo">
+    <span class="auth-brand">chaerulea</span>
+    <span class="auth-brand-sub">Proyek Gabut</span>
+  </div>
+
+  <div class="ball b1"></div>
+  <div class="ball b2"></div>
+  <div class="ball b3"></div>
+  <div class="ball b4"></div>
+
+  <div class="auth-main">
+    <div class="auth-card">
+      <div class="auth-title">SIGN UP</div>
+
+      <!-- Pesan error/sukses -->
+      <div id="signup-msg" style="display:none; font-size:.85rem; text-align:center; border-radius:8px; padding:8px 12px; background:rgba(232,97,74,.1);"></div>
+
+      <div class="input-group">
+        <label for="su-username">username</label>
+        <input id="su-username" class="auth-input" type="text" placeholder="masukkan username" autocomplete="username" />
+      </div>
+      <div class="input-group">
+        <label for="su-email">alamat email</label>
+        <input id="su-email" class="auth-input" type="email" placeholder="masukkan alamat email" autocomplete="email" />
+      </div>
+      <div class="input-group">
+        <label for="su-password">password</label>
+        <input id="su-password" class="auth-input" type="password" placeholder="masukkan password (min. 6 karakter)" autocomplete="new-password" />
+      </div>
+      <div class="input-group">
+        <label for="su-confirm">konfirmasi password</label>
+        <input id="su-confirm" class="auth-input" type="password" placeholder="ulangi password" autocomplete="new-password" />
+      </div>
+
+      <button id="btn-signup" class="btn-auth btn-ripple" onclick="handleSignup()">daftar</button>
+    </div>
+    <a class="auth-link" href="signin.html">SIGN IN</a>
+  </div>
+
+</section>
+
+<script src="api.js"></script>
+<script src="script.js"></script>
+<script>
+/* Redirect jika sudah login */
+if (localStorage.getItem("token")) {
+  window.location.href = "dashboard/home.html";
+}
+
+async function handleSignup() {
+  const username = document.getElementById("su-username").value.trim();
+  const email    = document.getElementById("su-email").value.trim();
+  const password = document.getElementById("su-password").value.trim();
+  const confirm  = document.getElementById("su-confirm").value.trim();
+  const btn      = document.getElementById("btn-signup");
+  const msgEl    = document.getElementById("signup-msg");
+
+  msgEl.style.display = "none";
+
+  if (!username || !email || !password || !confirm) {
+    showMsg("signup-msg", "Semua field wajib diisi.");
+    return;
+  }
+  if (password !== confirm) {
+    showMsg("signup-msg", "Konfirmasi password tidak cocok.");
+    return;
+  }
+
+  btn.textContent  = "memuat...";
+  btn.style.opacity = ".7";
+  btn.disabled = true;
+
+  const { ok, data } = await apiSignup({ username, email, password, confirm });
+
+  btn.textContent  = "daftar";
+  btn.style.opacity = "1";
+  btn.disabled = false;
+
+  if (ok) {
+    saveSession(data.token, data.username);
+    window.location.href = "dashboard/home.html";
+  } else {
+    showMsg("signup-msg", data.message || "Terjadi kesalahan.");
+  }
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter") handleSignup();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+/* ══════════════════════════════════════
+   MAIN.CSS — Reset, Variables, Shared
+══════════════════════════════════════ */
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── CSS VARIABLES ── */
+:root {
+  --coral:      #E8614A;
+  --peach:      #F2A58E;
+  --teal:       #3DBDBC;
+  --teal-lt:    #8FDEDE;
+  --cream:      #FDFDF5;
+  --dark:       #1E1E1E;
+  --card-bg:    #FFFFFF;
+  --shadow:     0 8px 32px rgba(0,0,0,.10);
+  --radius:     18px;
+  --font-brand: 'Dancing Script', cursive;
+  --font-ui:    'Nunito', sans-serif;
+}
+
+/* ── BODY ── */
+body {
+  font-family: var(--font-ui);
+  background: var(--cream);
+  color: var(--dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── PAGE SYSTEM ── */
+.page { display: none; min-height: 100vh; position: relative; overflow: hidden; }
+.page.active { display: flex; flex-direction: column; }
+
+/* ── DECORATIVE BALLS ── */
+.ball {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── FLOAT ANIMATIONS ── */
+@keyframes float1 {
+  0%,100% { transform: translateY(0)     rotate(0deg); }
+  50%     { transform: translateY(-22px) rotate(8deg); }
+}
+@keyframes float2 {
+  0%,100% { transform: translateY(0)    rotate(0deg); }
+  50%     { transform: translateY(18px) rotate(-6deg); }
+}
+@keyframes float3 {
+  0%,100% { transform: translate(0,0); }
+  33%     { transform: translate(12px,-14px); }
+  66%     { transform: translate(-10px,8px); }
+}
+
+/* ── PAGE TRANSITION ── */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page.active { animation: fadeSlideIn .4s ease both; }
+
+/* ── RIPPLE BUTTON ── */
+.btn-ripple { position: relative; overflow: hidden; }
+.btn-ripple .ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-anim .5s linear;
+  background: rgba(255,255,255,.4);
+  pointer-events: none;
+}
+@keyframes ripple-anim {
+  to { transform: scale(4); opacity: 0; }
+}

@@ -1,0 +1,71 @@
+/* ══════════════════════════════════════
+   DASHBOARD.CSS — Shell & Navbar
+   (dipakai oleh home, projects, communities)
+══════════════════════════════════════ */
+
+#dashboard {
+  display: flex;
+  background: var(--cream);
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── Navbar ── */
+.navbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  padding: 18px 48px;
+  background: var(--cream);
+  gap: 40px;
+}
+.nav-brand     { font-family: var(--font-brand); font-size: 2rem; color: var(--coral); text-decoration: none; }
+.nav-brand-sub { font-size: .55rem; letter-spacing: 2px; text-transform: uppercase; color: var(--dark); display: block; line-height: 1; }
+
+.nav-links { display: flex; gap: 8px; margin-left: auto; align-items: flex-end; }
+
+.nav-link {
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  border-radius: 50px;
+  cursor: pointer;
+  color: #888;
+  background: transparent;
+  border: none;
+  font-family: var(--font-ui);
+  transition: color .2s, background .2s;
+}
+.nav-link:hover  { color: var(--dark); }
+.nav-link.active { color: var(--dark); }
+
+/* Communities tab — pill yang melengkung ke bawah */
+
+
+/* ── Dashboard Content Wrapper ── */
+.dash-content {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.dash-panel         { display: none; padding: 40px 48px; position: relative; min-height: 100%; }
+.dash-panel.active  { display: block; }
+
+/* ── Dashboard Decorative Balls ── */
+.dash-b1 { width:90px; height:90px; background:var(--teal);    bottom:300px;    right:-0px;  animation: float1 8s  ease-in-out infinite; }
+.dash-b2 { width:220px; height:220px; background:var(--coral);   bottom:-40px; right:100px;  animation: float2 10s ease-in-out infinite; }
+.dash-b3 { width:100px; height:100px; background:var(--teal-lt); bottom:80px;  left:40px;    animation: float3 7s  ease-in-out infinite 1s; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .navbar     { padding: 14px 24px; gap: 20px; }
+  .dash-panel { padding: 24px; }
+}
+@media (max-width: 600px) {
+  .nav-links { gap: 4px; }
+  .nav-link  { padding: 8px 14px; font-size: .75rem; }
+}

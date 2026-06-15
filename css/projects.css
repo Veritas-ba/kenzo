@@ -1,0 +1,59 @@
+/* ══════════════════════════════════════
+   PROJECTS.CSS — Projects Panel
+══════════════════════════════════════ */
+
+.section-title {
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+/* ── Projects Grid ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Project Card ── */
+.project-card {
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s;
+}
+.project-card:hover { transform: translateY(-8px); box-shadow: 0 20px 48px rgba(0,0,0,.15); }
+
+/* ── Thumbnail ── */
+.project-thumb {
+  height: 140px;
+  background: var(--peach);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  transition: transform .3s;
+}
+.project-card:hover .project-thumb { transform: scale(1.04); }
+.project-thumb.t { background: linear-gradient(135deg, var(--teal-lt), var(--teal)); }
+.project-thumb.c { background: linear-gradient(135deg, var(--peach), var(--coral)); }
+
+/* ── Project Info ── */
+.project-info    { padding: 16px 18px; }
+.project-info h3 { font-size: .95rem; font-weight: 800; }
+.project-info p  { font-size: .78rem; color: #999; margin-top: 4px; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .projects-grid { grid-template-columns: 1fr; }
+}
