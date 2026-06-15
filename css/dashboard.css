@@ -23,7 +23,7 @@
 .nav-brand     { font-family: var(--font-brand); font-size: 2rem; color: var(--coral); text-decoration: none; }
 .nav-brand-sub { font-size: .55rem; letter-spacing: 2px; text-transform: uppercase; color: var(--dark); display: block; line-height: 1; }
 
-.nav-links { display: flex; gap: 8px; margin-left: auto; align-items: flex-end; }
+.nav-links { display: flex; gap: 8px; margin-left: auto; align-items: flex-end; text-decoration: none; }
 
 .nav-link {
   font-size: .85rem;
@@ -38,6 +38,7 @@
   border: none;
   font-family: var(--font-ui);
   transition: color .2s, background .2s;
+  text-decoration: none; 
 }
 .nav-link:hover  { color: var(--dark); }
 .nav-link.active { color: var(--dark); }
@@ -69,3 +70,18 @@
   .nav-links { gap: 4px; }
   .nav-link  { padding: 8px 14px; font-size: .75rem; }
 }
+
+/* ── Communities tab — teal pill hanging from navbar ── */
+.communities-tab {
+  background: var(--teal) !important;
+  color: #fff !important;
+  border-radius: 0 0 50px 50px !important;
+  padding-top: 14px !important;
+  padding-bottom: 18px !important;
+  margin-top: -18px;
+  align-self: stretch;
+  display: flex;
+  align-items: flex-end;
+  font-weight: 800 !important;
+}
+.communities-tab:hover { opacity: .88; }

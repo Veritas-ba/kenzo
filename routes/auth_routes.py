@@ -1,10 +1,10 @@
 """
-routes/auth_routes.py — Sign Up & Sign In
+routes/auth_routes.py — Sign Up & Sign In (moved to project root)
 """
 import re
 from flask import Blueprint, request, jsonify
-from backend.database import get_db
-from backend.auth import hash_password, check_password, make_token
+from database import get_db
+from auth import hash_password, check_password, make_token
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/api/auth")
 
@@ -28,7 +28,6 @@ def signup():
     password = (body.get("password") or "").strip()
     confirm  = (body.get("confirm")  or "").strip()
 
-    # Validasi input
     if not username or len(username) < 3:
         return err("Username minimal 3 karakter.")
     if not valid_email(email):
@@ -40,14 +39,12 @@ def signup():
 
     db = get_db()
     try:
-        # Simpan user
         cur = db.execute(
             "INSERT INTO users (username, email, password_hash) VALUES (?,?,?)",
             (username, email, hash_password(password))
         )
         user_id = cur.lastrowid
 
-        # Buat profil kosong otomatis
         db.execute(
             "INSERT INTO profiles (user_id, display_name) VALUES (?,?)",
             (user_id, username)

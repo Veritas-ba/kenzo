@@ -1,5 +1,5 @@
 """
-auth.py — Utilitas autentikasi (hash password, JWT)
+auth.py — Utilitas autentikasi (moved to project root)
 """
 import hashlib, os
 import jwt
@@ -20,16 +20,13 @@ def check_password(plain: str, hashed: str) -> bool:
 # ── JWT (tanpa expire) ────────────────────────────────────
 def make_token(user_id: int, username: str) -> str:
     payload = {
-        "sub"      : user_id,
+        "sub"      : str(user_id),
         "username" : username,
-        # Tidak ada "exp" — token berlaku selamanya
     }
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
 
 def decode_token(token: str):
     try:
-        # options={"verify_exp": False} memastikan tidak error
-        # meski payload tidak punya field exp sama sekali
         return jwt.decode(
             token, SECRET_KEY,
             algorithms=[ALGORITHM],
@@ -40,7 +37,6 @@ def decode_token(token: str):
 
 # ── Middleware dekorator ──────────────────────────────────
 def login_required(f):
-    """Dekorator: route hanya bisa diakses dengan JWT valid."""
     @wraps(f)
     def decorated(*args, **kwargs):
         auth_header = request.headers.get("Authorization", "")
@@ -50,7 +46,7 @@ def login_required(f):
         payload = decode_token(token)
         if payload is None:
             return jsonify({"success": False, "message": "Token tidak valid."}), 401
-        request.user_id  = payload["sub"]
+        request.user_id  = int(payload["sub"])
         request.username = payload["username"]
         return f(*args, **kwargs)
     return decorated

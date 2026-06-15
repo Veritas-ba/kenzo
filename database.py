@@ -1,9 +1,9 @@
 """
-database.py — Inisialisasi & koneksi SQLite
+database.py — Inisialisasi & koneksi SQLite (moved to project root)
 """
 import sqlite3, os
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "app.db")
+DB_PATH = os.path.join(os.path.dirname(__file__), "database", "app.db")
 
 def get_db():
     db = sqlite3.connect(DB_PATH)

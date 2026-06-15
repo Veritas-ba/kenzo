@@ -33,20 +33,20 @@
     <div class="ball dash-b3"></div>
 
     <div class="dash-panel active" id="panel-home">
-      <div class="home-grid">
 
-        <!-- ── PROFILE CARD ── -->
-        <div class="profile-card">
-          <!-- Avatar dengan tombol upload -->
-          <div class="avatar-wrap">
-            <div class="avatar" id="avatar-display">MN</div>
-            <label class="avatar-upload-btn" title="Ganti foto">
-              ✏️
-              <input type="file" id="avatar-file" accept="image/*" style="display:none" onchange="handleAvatarUpload(this)" />
-            </label>
-          </div>
+      <!-- ── TOP ROW: Profile + Projects ── -->
+      <div class="home-row-top">
 
-          <div class="profile-top" style="margin-top:10px;">
+        <!-- PROFILE CARD -->
+        <div class="home-card profile-card">
+          <div class="profile-top">
+            <div class="avatar-wrap">
+              <div class="avatar" id="avatar-display">MN</div>
+              <label class="avatar-upload-btn" title="Ganti foto">
+                ✏️
+                <input type="file" id="avatar-file" accept="image/*" style="display:none" onchange="handleAvatarUpload(this)" />
+              </label>
+            </div>
             <div>
               <div class="profile-name" id="disp-name">—</div>
               <div class="profile-handle" id="disp-username">@—</div>
@@ -57,37 +57,57 @@
 
           <!-- Social Icons -->
           <div class="profile-socials">
-            <a class="social-icon" id="link-ig"  href="#" title="Instagram" target="_blank">
+            <a class="social-icon" id="link-ig" href="#" title="Instagram" target="_blank">
               <img src="../assets/instagram.png" alt="IG" onerror="this.parentElement.textContent='IG'" style="width:18px;height:18px;object-fit:contain;" />
             </a>
-            <a class="social-icon" id="link-li"  href="#" title="LinkedIn"  target="_blank">
-              <img src="../assets/linkedin.png"  alt="in" onerror="this.parentElement.textContent='in'" style="width:18px;height:18px;object-fit:contain;" />
+            <a class="social-icon" id="link-li" href="#" title="LinkedIn" target="_blank">
+              <img src="../assets/linkedin.png" alt="in" onerror="this.parentElement.textContent='in'" style="width:18px;height:18px;object-fit:contain;" />
             </a>
-            <a class="social-icon" id="link-gh"  href="#" title="GitHub"    target="_blank">
-              <img src="../assets/github.png"    alt="GH" onerror="this.parentElement.textContent='GH'" style="width:18px;height:18px;object-fit:contain;" />
+            <a class="social-icon" id="link-gh" href="#" title="GitHub" target="_blank">
+              <img src="../assets/github.png" alt="GH" onerror="this.parentElement.textContent='GH'" style="width:18px;height:18px;object-fit:contain;" />
             </a>
           </div>
 
-          <!-- Tombol Edit Profil -->
           <button class="btn-edit-profile" onclick="toggleEditModal(true)">Edit Profil</button>
-
-          <!-- Stats -->
-          <div class="profile-stats">
-            <div class="stat"><strong id="stat-proj">0</strong>Projects</div>
-            <div class="stat"><strong id="stat-comm">0</strong>Communities</div>
-          </div>
         </div>
 
-        <!-- ── PROJECT PREVIEW ── -->
-        <div class="project-preview-card">
-          <div class="section-title">My Project</div>
+        <!-- PROJECT PREVIEW CARD -->
+        <div class="home-card project-preview-card">
+          <div class="project-preview-title">My<br/>Project</div>
           <div class="mini-projects" id="mini-projects-list">
-            <!-- diisi JS -->
-            <div class="mini-card" style="opacity:.4;">loading...</div>
+            <div class="mini-card-new" style="opacity:.4;">
+              <div class="mini-thumb"></div>
+              <span class="mini-label">loading...</span>
+            </div>
           </div>
         </div>
 
+      </div><!-- /home-row-top -->
+
+      <!-- ── STATS BAR ── -->
+      <div class="home-stats-bar">
+        <div class="stats-item">
+          <span class="stats-label">Collaborators</span>
+          <div class="collab-avatars" id="collab-avatars-list">
+            <!-- diisi JS -->
+          </div>
+        </div>
+
+        <div class="stats-divider"></div>
+
+        <div class="stats-item centered">
+          <span class="stats-number" id="stat-proj">0</span>
+          <span class="stats-label">Projects</span>
+        </div>
+
+        <div class="stats-divider"></div>
+
+        <div class="stats-item centered">
+          <span class="stats-number" id="stat-comm">0</span>
+          <span class="stats-label">Communities</span>
+        </div>
       </div>
+
     </div><!-- /dash-panel -->
   </div>
 
@@ -155,14 +175,27 @@ async function loadProfile() {
   }
   const p = data;
 
-  // Nama & handle
-  document.getElementById("disp-name").textContent     = p.display_name || p.username;
-  document.getElementById("disp-username").textContent  = "@" + p.username;
-  document.getElementById("disp-bio").textContent       = p.bio || "Belum ada bio.";
+  document.getElementById("disp-name").textContent    = p.display_name || p.username;
+  document.getElementById("disp-username").textContent = "@" + p.username;
+  document.getElementById("disp-bio").textContent      = p.bio || "Belum ada bio.";
 
-  // Stats
+  // Stats (now in bottom bar)
   document.getElementById("stat-proj").textContent = p.project_count;
   document.getElementById("stat-comm").textContent = p.community_count;
+
+  // Collab avatars — use collaborators if available, else placeholder
+  const collabEl = document.getElementById("collab-avatars-list");
+  if (p.collaborators && p.collaborators.length) {
+    collabEl.innerHTML = p.collaborators.slice(0, 4).map(c =>
+      `<img src="${BACKEND}${c.avatar_url}" alt="${c.username}"
+        onerror="this.style.background='#ccc';this.removeAttribute('src')" />`
+    ).join("");
+  } else {
+    // placeholder avatars so the UI doesn't look empty
+    collabEl.innerHTML = [1,2,3].map(i =>
+      `<img src="https://i.pravatar.cc/36?img=${i}" alt="collab" />`
+    ).join("");
+  }
 
   // Avatar
   const avatarEl = document.getElementById("avatar-display");
@@ -179,7 +212,7 @@ async function loadProfile() {
   if (p.linkedin_url)  document.getElementById("link-li").href = p.linkedin_url;
   if (p.github_url)    document.getElementById("link-gh").href = p.github_url;
 
-  // Simpan ke form edit
+  // Pre-fill edit form
   document.getElementById("edit-name").value = p.display_name || "";
   document.getElementById("edit-bio").value  = p.bio || "";
   document.getElementById("edit-ig").value   = p.instagram_url || "";
@@ -192,12 +225,19 @@ async function loadMiniProjects() {
   const { ok, data } = await apiGetProjects();
   const container = document.getElementById("mini-projects-list");
   if (!ok || !data.projects.length) {
-    container.innerHTML = `<div style="color:#aaa;font-size:.85rem;padding:20px 0;">Belum ada project. <a href="projects.html" style="color:var(--coral);">Buat project</a></div>`;
+    container.innerHTML = `
+      <div class="mini-card-new" style="cursor:pointer;" onclick="location.href='projects.html'">
+        <div class="mini-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#bbb;">+</div>
+        <span class="mini-label">Buat project</span>
+      </div>`;
     return;
   }
   container.innerHTML = data.projects.slice(0, 4).map(p => `
-    <div class="mini-card ${p.color === 't' ? 'teal' : ''}" onclick="location.href='projects.html'">
-      <span style="position:relative;z-index:1;">${p.emoji} ${p.title}</span>
+    <div class="mini-card-new" onclick="location.href='projects.html'" style="cursor:pointer;">
+      <div class="mini-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.6rem;">
+        ${p.emoji || "📁"}
+      </div>
+      <span class="mini-label">${p.title}</span>
     </div>
   `).join("");
 }
@@ -211,8 +251,8 @@ function toggleEditModal(show) {
 /* ── Save Profile ── */
 async function handleSaveProfile() {
   const btn = document.getElementById("btn-save");
-  btn.textContent  = "menyimpan...";
-  btn.disabled     = true;
+  btn.textContent = "menyimpan...";
+  btn.disabled    = true;
 
   const { ok, data } = await apiUpdateProfile({
     display_name  : document.getElementById("edit-name").value.trim(),
@@ -230,8 +270,8 @@ async function handleSaveProfile() {
     await loadProfile();
   } else {
     const msgEl = document.getElementById("edit-msg");
-    msgEl.textContent    = data.message || "Gagal menyimpan.";
-    msgEl.style.display  = "block";
+    msgEl.textContent   = data.message || "Gagal menyimpan.";
+    msgEl.style.display = "block";
   }
 }
 

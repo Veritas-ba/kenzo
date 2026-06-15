@@ -1,9 +1,9 @@
 """
-routes/project_routes.py — CRUD Projects
+routes/project_routes.py — CRUD Projects (moved to project root)
 """
 from flask import Blueprint, request, jsonify
-from backend.database import get_db
-from backend.auth import login_required
+from database import get_db
+from auth import login_required
 
 project_bp = Blueprint("project", __name__, url_prefix="/api/projects")
 
@@ -86,7 +86,7 @@ def update_project(project_id):
     return ok({"message": "Project berhasil diperbarui."})
 
 
-# ── DELETE PROJECT ────────────────────────────────────────
+# ── DELETE PROJECT ───────────────────────────────────────
 @project_bp.route("/<int:project_id>", methods=["DELETE"])
 @login_required
 def delete_project(project_id):

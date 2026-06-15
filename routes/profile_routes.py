@@ -1,11 +1,11 @@
 """
-routes/profile_routes.py — Fetch & Update Profile, Upload Avatar
+routes/profile_routes.py — Fetch & Update Profile, Upload Avatar (moved to project root)
 """
 import os, uuid
 from flask import Blueprint, request, jsonify, current_app
 from PIL import Image
-from backend.database import get_db
-from backend.auth import login_required
+from database import get_db
+from auth import login_required
 
 profile_bp = Blueprint("profile", __name__, url_prefix="/api/profile")
 
@@ -41,7 +41,6 @@ def get_profile():
     if not row:
         return err("User tidak ditemukan.", 404)
 
-    # Hitung jumlah project & community
     project_count = db.execute(
         "SELECT COUNT(*) FROM projects WHERE user_id=?", (request.user_id,)
     ).fetchone()[0]
@@ -64,7 +63,7 @@ def get_profile():
     })
 
 
-# ── UPDATE PROFILE ────────────────────────────────────────
+# ── UPDATE PROFILE ───────────────────────────────────────
 @profile_bp.route("", methods=["PUT"])
 @login_required
 def update_profile():
@@ -108,14 +107,12 @@ def upload_avatar():
     if not allowed_file(file.filename):
         return err(f"Format file tidak didukung. Gunakan: {', '.join(ALLOWED_EXT)}.")
 
-    # Cek ukuran file
     file.seek(0, 2)
     size = file.tell()
     file.seek(0)
     if size > MAX_SIZE_BYTES:
         return err("Ukuran file maksimal 2 MB.")
 
-    # Simpan & resize
     ext       = file.filename.rsplit(".", 1)[1].lower()
     filename  = f"{request.user_id}_{uuid.uuid4().hex[:8]}.{ext}"
     upload_dir = current_app.config["UPLOAD_FOLDER"]
@@ -130,7 +127,6 @@ def upload_avatar():
     except Exception:
         return err("File gambar tidak valid atau rusak.")
 
-    # Hapus avatar lama jika ada
     db = get_db()
     old = db.execute("SELECT avatar_url FROM profiles WHERE user_id=?", (request.user_id,)).fetchone()
     if old and old["avatar_url"]:
@@ -141,7 +137,7 @@ def upload_avatar():
 
     avatar_url = f"/uploads/{filename}"
     db.execute(
-        "UPDATE profiles SET avatar_url=?, updated_at=datetime('now') WHERE user_id=?",
+        "UPDATE profiles SET avatar_url=?, updated_at=datetime('now') WHERE user_id= ?",
         (avatar_url, request.user_id)
     )
     db.commit()

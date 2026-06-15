@@ -1,9 +1,9 @@
 """
-routes/community_routes.py — List & Join/Leave Communities
+routes/community_routes.py — List & Join/Leave Communities (moved to project root)
 """
 from flask import Blueprint, request, jsonify
-from backend.database import get_db
-from backend.auth import login_required
+from database import get_db
+from auth import login_required
 
 community_bp = Blueprint("community", __name__, url_prefix="/api/communities")
 
@@ -22,7 +22,6 @@ def list_communities():
     db   = get_db()
     rows = db.execute("SELECT * FROM communities ORDER BY member_count DESC").fetchall()
 
-    # Cek mana yang sudah diikuti user
     joined_ids = {
         r["community_id"] for r in db.execute(
             "SELECT community_id FROM user_communities WHERE user_id=?",
@@ -42,7 +41,7 @@ def list_communities():
     return ok({"communities": communities})
 
 
-# ── JOIN COMMUNITY ────────────────────────────────────────
+# ── JOIN COMMUNITY ───────────────────────────────────────
 @community_bp.route("/<int:community_id>/join", methods=["POST"])
 @login_required
 def join_community(community_id):
